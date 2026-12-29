@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Games</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: system-ui, sans-serif; background:#1a0f22; color:#fff; min-height:100vh; padding:32px 16px; }
+  h1 { text-align:center; font-size:32px; color:#ffd85a; margin-bottom:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; max-width:900px; margin:0 auto; }
+  a.card { display:block; padding:20px; border-radius:16px; background:#2c1a3e; border:2px solid #4a2f66;
+           color:#fff; text-decoration:none; transition:transform .1s, border-color .1s; }
+  a.card:hover { transform:translateY(-3px); border-color:#ffd85a; }
+  .card .emoji { font-size:40px; }
+  .card .name { font-weight:800; font-size:19px; margin-top:10px; color:#ffd85a; }
+  .card .desc { font-size:14px; color:#cbb8e0; margin-top:6px; line-height:1.4; }
+</style>
+</head>
+<body>
+<h1>🎮 Web Games</h1>
+<div class="grid">
+  <a class="card" href="musical-chairs/"><div class="emoji">🐄🪑</div><div class="name">Musical Chairs: Barnyard Edition</div><div class="desc">8 rivals, one chair out per round. New — needs playtest.</div></a>
+  <a class="card" href="snowball-getaway/"><div class="emoji">🏔️❄️</div><div class="name">Snowball Getaway</div><div class="desc">8-racer elimination race. Approved ✓</div></a>
+  <a class="card" href="last-floe/"><div class="emoji">🐧🧊</div><div class="name">Last Floe</div><div class="desc">Penguins shoving on breaking ice. Approved ✓</div></a>
+  <a class="card" href="the-floor-is-lava/"><div class="emoji">🧸🌋</div><div class="name">The Floor Is Lava</div><div class="desc">Toys race up a bedroom wall. Approved ✓</div></a>
+  <a class="card" href="crumb-run/"><div class="emoji">🐜🍞</div><div class="name">Crumb Run</div><div class="desc">6 ants, 75 seconds, most food home. Approved ✓</div></a>
+  <a class="card" href="keep-it-lit/"><div class="emoji">🦊🔥</div><div class="name">Keep It Lit</div><div class="desc">6 foxes, last campfire wins. Approved ✓</div></a>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #1a0f22; touch-action: none; overscroll-behavior: none; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
+#game { position: fixed; inset: 0; display: block; }
+
+.overlay {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  background: rgba(20, 8, 28, 0.82); color: #fff; text-align: center;
+  padding: 24px; z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay h1 {
+  font-size: clamp(34px, 9vw, 64px); line-height: 1.05; font-weight: 900;
+  letter-spacing: 0.02em; color: #ffd85a;
+  text-shadow: 0 4px 0 #a3541e, 0 8px 24px rgba(0,0,0,.6);
+}
+.overlay h2 { font-size: clamp(20px, 5vw, 30px); font-weight: 800; color: #ffe9b0; }
+.overlay p { font-size: clamp(15px, 3.6vw, 19px); color: #e8d9f5; max-width: 34em; line-height: 1.45; }
+.overlay .big-emoji { font-size: clamp(40px, 10vw, 72px); line-height: 1; }
+
+.btn {
+  font: inherit; font-weight: 800; font-size: clamp(18px, 4.5vw, 24px);
+  color: #2a1608; background: linear-gradient(#ffd85a, #f5a623);
+  border: none; border-radius: 999px; padding: 14px 42px; cursor: pointer;
+  box-shadow: 0 5px 0 #a3541e, 0 10px 24px rgba(0,0,0,.5);
+  transition: transform .08s;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #a3541e; }
+
+.cards { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.card {
+  width: min(30vw, 150px); padding: 16px 10px; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(160deg, #3b2352, #241335); color: #fff;
+  border: 2px solid #6b4a8f; text-align: center;
+  transition: transform .1s, border-color .1s;
+}
+.card:active, .card:hover { transform: translateY(-4px) scale(1.03); border-color: #ffd85a; }
+.card .c-emoji { font-size: 40px; }
+.card .c-name { font-weight: 800; margin-top: 8px; color: #ffd85a; }
+.card .c-desc { font-size: 13px; margin-top: 6px; color: #cbb8e0; line-height: 1.35; }
