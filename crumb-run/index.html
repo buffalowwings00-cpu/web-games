@@ -3,7 +3,7 @@
 <title>Crumb Run</title>
 <meta name="claude:search" content="A competitive 3D browser game. Six ants race to carry picnic food back to their nests in 75 seconds. Heavy loads are slow but earn a bonus, a dash knocks food off rivals, nests can be raided, and a giant shoe stomps anyone who misses its shadow. Mouse, touch or keyboard; each win opens a new picnic with hungrier rivals. Bright toy-like look. Similar in feel to surviv.io and other quick arena games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
 <style>:root{color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -68,6 +68,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media(max-width:700px){#board{flex-direction:row;flex-wrap:wrap;left:10px;right:10px;top:64px;justify-content:center}#board li{font-size:17px;padding:2px 9px 2px 4px;gap:4px}#board i{width:16px;height:16px}#shout{top:19vh}#hud{inset:10px 16px auto}}
 #story,#more,.how li{text-wrap:balance}
 </style>
+<script src="../vendor/poki-bridge.js"></script>
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
 </head><body>
 <canvas id="c" aria-label="Game view: ants on a picnic blanket around a cake"></canvas>
@@ -347,12 +348,12 @@ function readouts(now) {
 const star = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5L7 14.1 1.700 9.100l7.200-.9z" fill="${on ? '#ffc21f' : '#ffffff55'}" stroke="${on ? '#d98a00' : '#ffffff88'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 
 
-function start() { snd.init(); S.mode = 'play'; reset(); $('start').hidden = $('end').hidden = true; for (const i of ['hud', 'board', 'act']) $(i).hidden = false; $('pops').textContent = ''; document.activeElement?.blur(); shout(PICNICS[S.map][0]); aim.on = 0; [0, .5].forEach(t => snd.tone(330, .14, 'triangle', .3, undefined, t)); }
+function start() { try{PokiBridge.gameplayStart();}catch(e){} snd.init(); S.mode = 'play'; reset(); $('start').hidden = $('end').hidden = true; for (const i of ['hud', 'board', 'act']) $(i).hidden = false; $('pops').textContent = ''; document.activeElement?.blur(); shout(PICNICS[S.map][0]); aim.on = 0; [0, .5].forEach(t => snd.tone(330, .14, 'triangle', .3, undefined, t)); }
 function results() {
   S.shown = 1; const won = S.place === 1, was = level; if (won) { store('crStreak', ++streak); store('crWins', ++wins); store('crLevel', level = min(99, level + 1)); }
   const n = won ? 3 : S.place === 2 ? 2 : S.place <= 4 ? 1 : 0, top = [...ants].sort((a, b) => b.nest.store - a.nest.store)[0], gap = top.nest.store - P.nest.store; $('et').textContent = won ? 'Best fed nest!' : gap <= 5 ? 'So close!' : `${top.name} ate best`; $('stars').innerHTML = [0, 1, 2].map(i => star(i < n)).join(''); document.querySelectorAll('#stars svg').forEach((s, i) => s.style.animationDelay = i * .18 + 's');
   $('score').textContent = `${nth(S.place)} of 6 with ${P.nest.store}`; $('more').textContent = `Best haul ${S.best} · spilled ${S.stolen} · raided ${S.raids}. ` + (won ? `Next up: ${PICNICS[(level - 1) % PICNICS.length][0].toLowerCase()}, with hungrier rivals.` + (streak > 1 ? ` ${streak} wins in a row!` : '') : `${gap} short of first.`);
-  $('again').textContent = won ? `Picnic ${level}` : 'Go again'; for (const i of ['hud', 'act', 'stick', 'board']) $(i).hidden = true; $('end').hidden = false; $('again').disabled = true; setTimeout(() => { $('again').disabled = false; $('again').focus({preventScroll: true}); }, 700);
+  $('again').textContent = won ? `Picnic ${level}` : 'Go again'; for (const i of ['hud', 'act', 'stick', 'board']) $(i).hidden = true; $('end').hidden = false; try{PokiBridge.gameplayStop();}catch(e){} $('again').disabled = true; setTimeout(() => { $('again').disabled = false; $('again').focus({preventScroll: true}); }, 700);
 }
 $('play').onclick = $('again').onclick = start;
 

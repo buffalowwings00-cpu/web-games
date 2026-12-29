@@ -3,7 +3,7 @@
 <title>Last Floe</title>
 <meta name="claude:search" content="A competitive 3D browser game. Eight penguins shove each other off an iceberg that keeps breaking apart, and the last one standing wins. Walk, hold to charge a belly slide, tap to hop clear, eat fish to steady yourself and watch for the orca. Mouse, touch or keyboard; matches last about a minute and each win opens a tougher iceberg. Bright toy-like arctic look. Similar in feel to surviv.io, sumo games and Smash Bros.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
 <style>:root{color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -59,6 +59,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media(max-height:480px){h1{font-size:36px}.card{gap:7px;padding:12px}.big{font-size:24px;padding:8px 36px 10px}#stars svg{width:42px;height:42px}.how{font-size:14px;padding:6px 14px}#act{width:92px;height:92px;font-size:20px}}
 #story{color:#fff;text-shadow:0 2px 6px #0b2a55,0 0 14px #0b2a5599}
 </style>
+<script src="../vendor/poki-bridge.js"></script>
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
 </head><body>
 <canvas id="c" aria-label="Game view: penguins on a floating sheet of ice"></canvas>
@@ -375,14 +376,14 @@ function readouts(now) {
 const star = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5L7 14.1 1.700 9.100l7.200-.9z" fill="${on ? '#ffc21f' : '#ffffff55'}" stroke="${on ? '#d98a00' : '#ffffff88'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 
 const nth = n => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
-function start() {
+function start() { try{PokiBridge.gameplayStart();}catch(e){}
   snd.init(); S.mode = 'play'; reset(); $('start').hidden = $('end').hidden = true; $('hud').hidden = $('act').hidden = false; $('pops').textContent = ''; document.activeElement?.blur(); shout(level > 1 ? S.shape : 'Shove!'); snd.tone(260, .35, 'sine', .4, 780); aim.on = 0;
 }
 function results() {
   S.shown = 1; const won = S.place === 1, was = level; if (won) { store('lfStreak', ++streak); store('lfWins', ++wins); store('lfLevel', level = min(99, level + 1)); }
   const n = won ? 3 : S.place <= 3 ? 2 : S.place <= 5 ? 1 : 0; $('et').textContent = won ? 'Last one standing!' : S.place === 2 ? 'So close!' : 'Splash!'; $('stars').innerHTML = [0, 1, 2].map(i => star(i < n)).join(''); document.querySelectorAll('#stars svg').forEach((s, i) => s.style.animationDelay = i * .18 + 's');
   $('score').textContent = `${nth(S.place)} of 8 on iceberg ${was}`; $('more').textContent = `${S.kos} knocked in · ${S.hits} ${S.hits === 1 ? 'hit' : 'hits'}.` + (won ? ` Next up: ${SHAPES[(level - 1) % SHAPES.length][0].toLowerCase()}, with sharper rivals.` + (streak > 1 ? ` ${streak} wins in a row!` : '') : '');
-  $('again').textContent = won ? `Iceberg ${level}` : 'Go again'; $('hud').hidden = true; $('end').hidden = false; $('again').disabled = true; setTimeout(() => { $('again').disabled = false; $('again').focus({preventScroll: true}); }, 700); if (!won) [7, 4, 0].forEach((k, i) => snd.tone(392 * 2 ** (k / 12), .28, 'triangle', .3, undefined, i * .11));
+  $('again').textContent = won ? `Iceberg ${level}` : 'Go again'; $('hud').hidden = true; $('end').hidden = false; try{PokiBridge.gameplayStop();}catch(e){} $('again').disabled = true; setTimeout(() => { $('again').disabled = false; $('again').focus({preventScroll: true}); }, 700); if (!won) [7, 4, 0].forEach((k, i) => snd.tone(392 * 2 ** (k / 12), .28, 'triangle', .3, undefined, i * .11));
 }
 $('play').onclick = $('again').onclick = start;
 

@@ -3,7 +3,7 @@
 <title>Snowball Getaway</title>
 <meta name="claude:search" content="A competitive 3D browser game. Eight snowballs race down a mountain and the avalanche buries last place every few seconds. Roll up toys to grow, ram rivals, dash over cracks and through walls, then win the final duel and bowl over snowman pins. Mouse, touch or keyboard; rounds last about a minute and each win unlocks a harder slope. Pink sunset, toy-like animals. Similar in feel to surviv.io, Katamari and Mario Kart.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
 <style>:root{color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -59,6 +59,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media(max-width:700px){#hud{padding-right:0;padding-top:0}#rank{min-width:78px}#pl{font-size:40px}#mute{top:auto;bottom:20px;right:auto;left:16px}#warn{font-size:15px;padding:6px 12px 9px;margin-right:0}#ladder{right:22px;top:96px;height:34vh}.card{padding:34px 16px 82px}.how{font-size:15px;padding:10px 14px}#dash{width:98px;height:98px;font-size:22px}}
 @media(max-height:480px){.how{font-size:14px;padding:6px 14px}#ladder{height:40vh}#dash{width:86px;height:86px;font-size:20px}#pips i{width:14px;height:14px}}
 </style>
+<script src="../vendor/poki-bridge.js"></script>
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
 </head><body>
 <canvas id="c" aria-label="Game view: a bunny riding a snowball downhill"></canvas>
@@ -526,7 +527,7 @@ function readouts(now) {
 // ---------- screens ----------
 let best = 0; try { best = +localStorage.sgBest || 0; streak = +localStorage.sgStreak || 0; } catch {}
 const star = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5L7 14.1 1.700 9.100l7.200-.9z" fill="${on ? '#ffc21f' : '#ffffff55'}" stroke="${on ? '#d98a00' : '#ffffff88'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
-function start() {
+function start() { try{PokiBridge.gameplayStart();}catch(e){}
   snd.init(); reset(); S.mode = 'run'; for (const a of all) a.v = 6; S.shown = 0; for (const i of ['start', 'end']) $(i).hidden = true; for (const i of ['hud', 'hint', 'ladder', 'dash', 'warn']) $(i).hidden = false; $('pops').textContent = '';
   clearTimeout(S.hintT); S.hintT = setTimeout(() => $('hint').hidden = true, 3200); document.activeElement?.blur(); snd.tone(260, .35, 'sine', .4, 780);
 }
@@ -538,7 +539,7 @@ function results() {
   $('score').textContent = won ? `1st of 8 on slope ${was}, ${S.down} of 10 pins` : `${nth(S.place)} of 8 on slope ${was}`;
   const bits = [`${S.rams} ${S.rams === 1 ? 'ram' : 'rams'}`]; if (S.kos) bits.push(`${S.kos} knocked out`); bits.push(`${m.toFixed(1)}\u00a0m snowball${rec ? ', your biggest' : ''}`);
   $('more').textContent = bits.join(' · ') + (won ? `. Slope ${level} is open, and the rivals are meaner.` + (streak > 1 ? ` ${streak} wins in a row!` : '') : '.'); $('again').textContent = won ? `Slope ${level}` : 'Go again';
-  for (const i of ['hud', 'ladder', 'dash', 'hint']) $(i).hidden = true; $('end').hidden = false; $('again').disabled = true; setTimeout(() => { $('again').disabled = false; $('again').focus({preventScroll: true}); }, 700);
+  for (const i of ['hud', 'ladder', 'dash', 'hint']) $(i).hidden = true; $('end').hidden = false; try{PokiBridge.gameplayStop();}catch(e){} $('again').disabled = true; setTimeout(() => { $('again').disabled = false; $('again').focus({preventScroll: true}); }, 700);
   if (won) burst(S.x, S.r * 2, S.z, 60, 14, .25, ['#ff2f56', '#ffc21f', '#19a8f5', '#3fd07a']); (won ? [0, 4, 7, 12, 16] : [7, 4, 0]).forEach((k, i) => snd.tone(392 * 2 ** (k / 12), .28, 'triangle', .3, undefined, i * .11));
 }
 $('play').onclick = $('again').onclick = start;
